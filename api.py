@@ -38,9 +38,13 @@ class MarketSummaryResponse(BaseModel):
     accuracy: Dict[str, Optional[Dict[str, Any]]]
 
 # Helper: fix forecast date start (Option A)
-def make_forecast_months(start_year: int = 2025, start_month: int = 12, months: int = 6):
-    start_date = pd.Timestamp(year=start_year, month=start_month, day=1)
-    return [(start_date + pd.DateOffset(months=i)).strftime("%Y-%m") for i in range(months)]
+def make_forecast_months(months: int = 6):
+    start_date = pd.Timestamp.today().replace(day=1)
+    return [
+        (start_date + pd.DateOffset(months=i)).strftime("%Y-%m")
+        for i in range(months)
+    ]
+
 
 # Core forecasting function for a single crop (returns hybrid forecast array and accuracy)
 def forecast_for_crop(crop: str, months: int = 6):
